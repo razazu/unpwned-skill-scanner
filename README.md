@@ -79,6 +79,12 @@ Before submitting anything, check that you have permission to share it and remov
 
 For the format and runtime details, start with the [primary references](docs/references.md). Skill metadata and tool permissions behave differently across clients and versions.
 
+## Check the packages too
+
+A skill can also tell your agent to run a package that does not exist, which leaves the name free for an attacker to register. It has happened: `react-codeshift`, a name an AI model made up, was [referenced in 237 GitHub repositories](https://www.aikido.dev/blog/agent-skills-spreading-hallucinated-npx-commands) through copied agent skills before a researcher claimed it.
+
+Reading a skill does not tell you whether a package name is real. [slopsquat-guard](https://github.com/razazu/slopsquat-guard) is our free, open-source hook for Claude Code that looks up package names on npm and PyPI before an install command runs. It is a separate project, and it does not review skills.
+
 ## Contribute a better example
 
 Useful contributions include a clearer explanation, a synthetic counterexample, a documented correction, or an example that shows why apparently risky behavior is legitimate in a narrower context.
